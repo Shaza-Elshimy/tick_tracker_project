@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TickTrack App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h1>TickTrack</h1>
+            </div>
+            <nav>
+                <button class="nav-link active" data-target="view-dashboard" id="dashboard"><i class="fa-solid fa-border-all"></i>Dashboard</button>
+                <button class="nav-link " data-target="view-kanban" id="kanban"><i class="fa-brands fa-trello"></i>kanban</button>
+                <button class="nav-link" data-target="view-analytics" id="analytics"><i class="fa-solid fa-chart-pie"></i>Analytics</button>
+                <button class="nav-link" data-target="view-timeline"><i class="fa-solid fa-calendar-days"></i> Timeline</button>
+
+                <div class="deep-work"><p>DEEP WORK</p></div>
+                <button class="link" onclick="openPomodoro()" id="pomodoro"><i class="fa-solid fa-clock"></i>Pomodoro</button>
+            </nav>
+        </aside>
+        <main class="main">
+            <header class="header">
+                <div class="left-header">
+                    <h1>Dashboard</h1>
+                    <p id="current-date"></p>
+                </div>
+                <div class="right-header"> 
+                    <div id="active-task">
+                        <span id="active-task-title">No Active Task</span>
+                        <span id="global-timer"><i class="fa-solid fa-clock"></i>00:00:00</span>
+                    </div>
+                    <button class="add-new-btn" onclick="openModal()"><i class="fa-solid fa-circle-plus"></i><span>NEW MESSION</span></button>
+                </div>
+            </header>
+            <div id="view-port">
+                <section id="view-dashboard" class="active">
+                    <div class="stats">
+                        <div class="stats-card card1">
+                            <div class="stats-icon"><i class="fas fa-clock"></i></div>
+                            <p>TIME FOCUS</p>
+                            <h3 id="stat-time-focus">0h 0m</h3>
+                        </div>
+                        <div class="stats-card card2">
+                            <div class="stats-icon "><i class="fas fa-check-circle"></i></div>
+                            <p>COMPLETED</p>
+                            <h3 id="stat-completed">0</h3>
+                        </div>
+                        <div class="stats-card card3">
+                            <div class="stats-icon"><i class="fas fa-bolt"></i></div>
+                            <p>EFFICIENCY</p>
+                            <h3 id="stat-efficiency">0%</h3>
+                        </div>
+                        <div class="stats-card card4">
+                            <div class="stats-icon"><i class="fas fa-fire"></i></div>
+                            <p>STREAK</p>
+                            <h3 id="stat-streak">0 Days</h3>
+                        </div>
+                    </div>
+                    <div class="dashboard-charts">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                            <h4>Productivity Trend</h4>
+                            <select>
+                                <option>Last 7 Days</option>
+                                <option>Last 30 Days</option>
+                            </select>
+                            </div>
+                             <svg viewBox="0 0 600 260" width="100%" height="300">
+
+                                <path
+                                    d="
+                                    M 40 220
+                                    L 40 180
+                                    L 120 150
+                                    L 200 170
+                                    L 280 110
+                                    L 360 160
+                                    L 440 130
+                                    L 520 150
+                                    L 520 220
+                                    Z
+                                    "
+                                    fill="rgba(79,70,229,0.08)"
+                                />
+
+                                <path
+                                    d="
+                                    M 40 180
+                                    L 120 150
+                                    L 200 170
+                                    L 280 110
+                                    L 360 160
+                                    L 440 130
+                                    L 520 150
+                                    "
+                                    fill="none"
+                                    stroke="#4f46e5"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+
+                                <g
+                                    fill="#64748b"
+                                    font-size="12"
+                                    text-anchor="middle"
+                                >
+                                    <text x="40"  y="245">Sat</text>
+                                    <text x="120" y="245">Sun</text>
+                                    <text x="200" y="245">Mon</text>
+                                    <text x="280" y="245">Tue</text>
+                                    <text x="360" y="245">Wed</text>
+                                    <text x="440" y="245">Thu</text>
+                                    <text x="520" y="245">Fri</text>
+                                </g>
+
+                                </svg>
+
+                        </div>
+
+                        <div class="recent-missions">
+                            <div class="recent-missions-header">
+                                <h4>Recent Missions </h4>
+                                <span>View All</span>
+                            </div>
+                            <div id="dashboard-recent">
+                                <div style="padding:32px;text-align:center;color:#cbd5e1;font-weight:700;border:2px dashed #e2e8f0;border-radius:32px;">No active missions</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-kanban" class="hidden">
+                <div class="kanban-grid">
+                    <div class="kanban-column to-do">
+                        <div class="column-header ">
+                            <h5>To Do</h5>
+                            <span id="count-todo">0</span>
+                        </div>
+                        <div id="todo-list" class="task-list" data-status="todo"></div>
+                    </div>
+                    <div class="kanban-column in-progress">
+                        <div class="column-header">
+                            <h5>In Progress</h5>
+                            <span id="count-doing">0</span>
+                        </div>
+                        <div id="progress-list" class="task-list" data-status="doing"></div>
+                    </div>
+                    <div class="kanban-column done">
+                        <div class="column-header">
+                            <h5>Done</h5>
+                            <span id="count-done">0</span>
+                        </div>
+                        <div id="done-list" class="task-list" data-status="done"></div>
+                    </div>
+                </div>
+            </section>
+            <section id="view-analytics" class="hidden analytics">
+                <div class="donut-container">
+                    <h3>Category Distribution</h3>
+
+                    <div class="donut">
+                        <div class="donut-center">
+                            <strong id="donut-total">0%</strong>
+                            <span>Efficiency</span>
+                        </div>
+                    </div>
+
+                    <div class="donut-legend">
+                        <div><span class="c work"></span> Work</div>
+                        <div><span class="c study"></span> Study</div>
+                        <div><span class="c personal"></span> Personal</div>
+                        <div><span class="c health"></span> Health</div>
+                    </div>
+                </div>
+
+            </section>
+            <section id="view-timeline" class="hidden timeline-view">
+                <h3 class="title">Task Timeline</h3>
+                <div class="timeline-wrapper">
+                    <div id="timeline-header" class="timeline-header"></div>
+                    <div id="timeline-body" class="timeline-body"></div>
+                </div>
+            </section>
+
+
+            <div id="pomodoro-overlay" class="overlay hidden">
+                <button onclick="togglePomodoro(false)" class="close-btn">×</button>
+                <div class="pomo-circle" id="pomo-circle">
+                    <div class="pomo-circle-inner">
+                        <div class="pomo-text">
+                            <span id="pomo-label">Deep Focus Session</span>
+                            <h2 id="pomo-timer">25:00</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="pomo-buttons">
+                    <button id="pomo-btn" onclick="toggleTimerControl()">START</button>
+                    <button onclick="resetPomo()">RESET</button>
+                </div>
+            </div>
+            <div id="modal-add" class="modal">
+                <div class="modal-inner" style="translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);">
+                    <div class="modal-head">
+                        <h3>New Mission </h3>
+                        <button class="close-x" onclick="closeModal()"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="modal-form">
+                        <label>Task Title</label>
+                        <input type="text" id="in-title" placeholder="Add Title ">
+
+                        <div class="form-row">
+                            <div>
+                                <label>Category</label>
+                                <select id="in-cat">
+                                    <option value="Work"> Work</option>
+                                    <option value="Study"> Study</option>
+                                    <option value="Personal"> Personal</option>
+                                    <option value="Health"> Health</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Priority</label>
+                                <select id="in-pri">
+                                    <option value="p1">High (P1)</option>
+                                    <option value="p2" selected="">Medium (P2)</option>
+                                    <option value="p3">Low (P3)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div>
+                                <label>Start Date</label>
+                                <input type="date" id="in-start">
+                            </div>
+                            <div>
+                                <label>End Date</label>
+                                <input type="date" id="in-end">
+                            </div>
+                        </div>
+
+                            <div class="modal-actions">
+                                <button type="button" onclick="createTask()" class="launch-btn">LAUNCH MISSION</button>
+                                <button type="button" onclick="closeModal()" class="cancel-btn">CANCEL</button>
+                            </div>
+                    </div>
+                </div>
+              </div>
+            </div>
+        </div>
+        </main>
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+
+  const currentDateEl = document.getElementById("current-date");
+
+  function formatDate(date) {
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    return date.toLocaleDateString(undefined, options); //
+  }
+
+  const today = new Date();
+  currentDateEl.textContent = formatDate(today);
+</script>
+
+</body>
+</html>
